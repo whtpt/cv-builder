@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#14212b">
+    <title>Private CV Builder</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="editor-panel" aria-label="CV editor">
+        <div class="brand-row">
+          <div>
+            <p class="eyebrow">Local CV Builder</p>
+            <h1>Modern CV</h1>
+          </div>
+          <div class="privacy-pill" title="Your information stays in this browser">
+            <span aria-hidden="true">*</span>
+            Offline
+          </div>
+        </div>
+
+        <div class="mobile-tabs" aria-label="View mode">
+          <button type="button" id="editTab" class="tab-button active-tab" data-view="edit">Edit</button>
+          <button type="button" id="previewTab" class="tab-button" data-view="preview">Preview</button>
+        </div>
+
+        <div class="toolbar" aria-label="Actions">
+          <button type="button" id="downloadWord" class="primary-action">Download Word</button>
+          <button type="button" id="printPdf">Save PDF</button>
+          <button type="button" id="clearData" class="ghost-action">Clear</button>
+        </div>
+
+        <form id="cvForm" autocomplete="on">
+          <fieldset>
+            <legend>Profile</legend>
+            <label>
+              Full name
+              <input name="fullName" placeholder="Alex Morgan">
+            </label>
+            <label>
+              Target role
+              <input name="targetRole" placeholder="Product Designer">
+            </label>
+            <div class="two-column">
+              <label>
+                Email
+                <input name="email" type="email" placeholder="alex@email.com">
+              </label>
+              <label>
+                Phone
+                <input name="phone" placeholder="+1 555 0100">
+              </label>
+            </div>
+            <div class="two-column">
+              <label>
+                Location
+                <input name="location" placeholder="New York, NY">
+              </label>
+              <label>
+                Links
+                <input name="links" placeholder="linkedin.com/in/alex / portfolio.com">
+              </label>
+            </div>
+            <label>
+              Professional summary
+              <textarea name="summary" rows="4" placeholder="A concise 2-3 sentence summary of your strengths, experience, and goals."></textarea>
+            </label>
+          </fieldset>
+
+          <fieldset>
+            <legend>Experience</legend>
+            <label>
+              Work experience
+              <textarea name="experience" rows="9" placeholder="Company | Job Title | 2022 - Present&#10;- Led ...&#10;- Improved ...&#10;&#10;Company | Job Title | 2020 - 2022&#10;- Built ..."></textarea>
+            </label>
+          </fieldset>
+
+          <fieldset>
+            <legend>Education</legend>
+            <label>
+              Education
+              <textarea name="education" rows="5" placeholder="University | Degree | 2018 - 2022&#10;- Relevant coursework, honors, or thesis"></textarea>
+            </label>
+          </fieldset>
+
+          <fieldset>
+            <legend>Skills & Extras</legend>
+            <label>
+              Skills
+              <textarea name="skills" rows="4" placeholder="Leadership, Figma, UX Research, Agile, Data Analysis"></textarea>
+            </label>
+            <label>
+              Projects, certifications, languages
+              <textarea name="extras" rows="5" placeholder="Google UX Certificate | 2024&#10;English - Fluent"></textarea>
+            </label>
+          </fieldset>
+        </form>
+      </section>
+
+      <section class="preview-panel" aria-label="CV preview">
+        <article id="cvPreview" class="cv-page">
+          <header class="cv-header">
+            <div>
+              <h2 data-preview="fullName">Your Name</h2>
+              <p data-preview="targetRole">Target Role</p>
+            </div>
+          </header>
+
+          <div class="cv-body">
+            <aside class="cv-sidebar">
+              <section class="cv-side-section">
+                <h3>Contact</h3>
+                <ul class="contact-list">
+                  <li data-preview="email">email@example.com</li>
+                  <li data-preview="phone">+1 555 0100</li>
+                  <li data-preview="location">City, Country</li>
+                  <li data-preview="links">linkedin.com/in/you</li>
+                </ul>
+              </section>
+
+              <section class="cv-side-section">
+                <h3>Skills</h3>
+                <div data-preview-skills="skills" class="skill-list"></div>
+              </section>
+
+              <section class="cv-side-section">
+                <h3>Additional</h3>
+                <div data-preview-block="extras" class="rich-lines compact-lines"></div>
+              </section>
+            </aside>
+
+            <div class="cv-main">
+              <section class="cv-section">
+                <h3>Profile</h3>
+                <p data-preview="summary">Add a short professional summary to create a sharp opening for your CV.</p>
+              </section>
+
+              <section class="cv-section">
+                <h3>Experience</h3>
+                <div data-preview-block="experience" class="rich-lines"></div>
+              </section>
+
+              <section class="cv-section">
+                <h3>Education</h3>
+                <div data-preview-block="education" class="rich-lines"></div>
+              </section>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <nav class="mobile-action-bar" aria-label="Mobile actions">
+      <button type="button" id="mobilePreview">Preview</button>
+      <button type="button" id="mobileWord" class="primary-action">Word</button>
+      <button type="button" id="mobilePdf">PDF</button>
+    </nav>
+
+    <script src="app.js"></script>
+  </body>
+</html>
